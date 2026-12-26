@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Atelier bluzki</title>
+<meta name="claude:search" content="Projektant bluzek po polsku. Na manekinie zmienia się dekolt, kołnierz, rękawy, długość, materiał i dodatki, tnie nożyczkami i oznacza uwagi. Można zacząć od zdjęcia bluzki. Wynikiem jest karta A4 z wymiarami dla krawcowej, do pobrania jako PDF. Różowa pracownia krawiecka, kreator ubrań, fashion design app, tech pack.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Atelier bluzki</h1>
+  <label class="nazwa"><span class="sr">Nazwa projektu</span><input id="nazwa" maxlength="60" autocomplete="off"></label>
+  <div class="akcje">
+    <button id="cofnij" aria-label="Cofnij" title="Cofnij"><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/></svg></button>
+    <button id="ponow" aria-label="Ponów" title="Ponów"><svg viewBox="0 0 24 24"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0 0 12" transform="translate(0 -3)"/></svg></button>
+    <button id="projekty">Projekty</button>
+    <button id="zapisz">Zapisz</button>
+    <button id="karta" class="glowny">Karta dla krawcowej</button>
+  </div>
+</header>
+<main id="edytor">
+  <section class="scena" aria-label="Rysunek bluzki">
+    <div class="pasek">
+      <div class="seg" id="widoki" role="group" aria-label="Widok"></div>
+      <div class="seg" id="narzedzia" role="group" aria-label="Narzędzie"></div>
+    </div>
+    <svg id="rys" role="img" aria-label="Projekt bluzki na manekinie"></svg>
+    <p id="podp" aria-live="polite"></p>
+  </section>
+  <section class="panel">
+    <nav id="zakl" role="tablist" aria-label="Ustawienia"></nav>
+    <div id="tresc"></div>
+    <div id="kontrola" aria-live="polite"></div>
+  </section>
+</main>
+<main id="podglad" hidden>
+  <div class="gora"><button id="wroc">Wróć do projektu</button><button id="pdf" class="glowny">Pobierz PDF</button><p id="pdfInfo" aria-live="polite"></p></div>
+  <div id="kartki"></div>
+</main>
+<dialog id="okno" aria-label="Projekty"><div id="lista"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="rysunek.js"></script>
+<script src="karta.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
